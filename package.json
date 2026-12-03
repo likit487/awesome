@@ -1,0 +1,23 @@
+{
+  "name": "whitefield-bike-rally-2026",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Whitefield Bike Rally 2026 - registration website with admin dashboard",
+  "main": "server.js",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "seed": "node scripts/seed.js",
+    "test": "node scripts/smoke-test.js",
+    "admin:password": "node scripts/set-admin-password.js",
+    "images": "node scripts/optimize-images.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "qrcode": "^1.5.4"
+  }
+}

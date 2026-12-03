@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<meta name="theme-color" content="#08080a" />
+<title>Admin — Whitefield Bike Rally 2026</title>
+<link rel="icon" href="/images/favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/css/styles.css" />
+<link rel="stylesheet" href="/css/admin.css" />
+</head>
+<body class="admin-body">
+<svg class="svg-sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.4 4.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v10m0 0 3.6-3.6M12 14l-3.6-3.6M5 18.4h14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9.5 7V5.4h5V7M6.4 7l.9 12.2h9.4L17.6 7M10.2 10.6v5.6M13.8 10.6v5.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M4 8.4V6.6h16v1.8a2.6 2.6 0 0 0 0 5.2v1.8a2.6 2.6 0 0 0 0 5.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.4 6.6h16" fill="none"/><path d="M9 9.4v5.2M9 17.4v3" stroke="none"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M19.4 12a7.4 7.4 0 1 1-2.2-5.2M19.4 4.6v4h-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M14.6 8V5.4H5.4v13.2h9.2V16M10 12h10m0 0-3-3m3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.4" width="14" height="9.6" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8.4 10.4V8a3.6 3.6 0 0 1 7.2 0v2.4" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+</svg>
+
+<!-- ============================ LOGIN ============================ -->
+<section class="login-view" id="loginView">
+  <div class="login-bg" aria-hidden="true"></div>
+  <div class="login-card">
+    <a class="logo" href="/">
+      <span class="logo-mark">WB</span>
+      <span class="logo-text"><strong>Whitefield</strong><em>Bike Rally 2026</em></span>
+    </a>
+    <h1>Organiser sign in</h1>
+    <p class="login-sub">Registration dashboard, participant list and event settings.</p>
+    <form id="loginForm" autocomplete="on">
+      <div class="field">
+        <label for="username">Username</label>
+        <input id="username" name="username" type="text" autocomplete="username" required />
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required />
+      </div>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <button class="btn btn-primary btn-block" id="loginBtn" type="submit">
+        <svg><use href="#i-lock"/></svg><span class="btn-label">Sign in</span>
+        <span class="spinner" aria-hidden="true"></span>
+      </button>
+    </form>
+    <p class="login-hint">First run? The generated password is printed in the server console and saved to <code>data/admin-credentials.txt</code>.</p>
+    <a class="login-back" href="/">← Back to the event site</a>
+  </div>
+</section>
+
+<!-- ============================ DASHBOARD ============================ -->
+<div class="admin-shell" id="adminShell" hidden>
+  <header class="admin-top">
+    <div class="admin-top-inner">
+      <a class="logo" href="/">
+        <span class="logo-mark">WB</span>
+        <span class="logo-text"><strong>Whitefield</strong><em>Admin panel</em></span>
+      </a>
+      <nav class="admin-tabs" aria-label="Dashboard sections">
+        <button class="tab is-active" data-tab="registrations" type="button">Registrations</button>
+        <button class="tab" data-tab="settings" type="button">Event settings</button>
+      </nav>
+      <div class="admin-top-actions">
+        <a class="btn btn-outline btn-sm" href="/" target="_blank" rel="noopener">View site</a>
+        <button class="btn btn-outline btn-sm" id="logoutBtn" type="button"><svg><use href="#i-out"/></svg> Sign out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <!-- ---------- Registrations ---------- -->
+    <section class="panel-view" id="view-registrations">
+      <div class="admin-head">
+        <div>
+          <p class="admin-kicker">Operations</p>
+          <h1>Rider registrations</h1>
+        </div>
+        <div class="admin-head-actions">
+          <button class="btn btn-outline btn-sm" id="refreshBtn" type="button"><svg><use href="#i-refresh"/></svg> Refresh</button>
+          <a class="btn btn-primary btn-sm" id="exportBtn" href="/api/admin/export.csv"><svg><use href="#i-download"/></svg> Download CSV</a>
+        </div>
+      </div>
+
+      <div class="stat-row" id="statRow">
+        <article class="stat-card">
+          <p class="sc-label">Total riders</p>
+          <p class="sc-value" id="statTotal">0</p>
+          <p class="sc-sub" id="statTotalSub">registered</p>
+        </article>
+        <article class="stat-card">
+          <p class="sc-label">New this week</p>
+          <p class="sc-value" id="statWeek">0</p>
+          <p class="sc-sub">last 7 days</p>
+        </article>
+        <article class="stat-card">
+          <p class="sc-label">Top city</p>
+          <p class="sc-value sc-value-sm" id="statCity">—</p>
+          <p class="sc-sub" id="statCitySub">no data yet</p>
+        </article>
+        <article class="stat-card">
+          <p class="sc-label">T-shirt split</p>
+          <p class="sc-value sc-value-sm" id="statSizes">—</p>
+          <p class="sc-sub">most requested sizes</p>
+        </article>
+      </div>
+
+      <div class="table-card">
+        <div class="table-tools">
+          <label class="search">
+            <svg><use href="#i-search"/></svg>
+            <input id="searchInput" type="search" placeholder="Search name, ID, mobile, email, bike…" aria-label="Search registrations" />
+          </label>
+          <div class="tool-group">
+            <select id="sizeFilter" aria-label="Filter by T-shirt size">
+              <option value="">All sizes</option>
+              <option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option>
+            </select>
+            <select id="sortSelect" aria-label="Sort registrations">
+              <option value="newest">Newest first</option>
+              <option value="oldest">Oldest first</option>
+              <option value="name">Name A–Z</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table class="reg-table">
+            <thead>
+              <tr>
+                <th scope="col">Rider</th>
+                <th scope="col">Registration ID</th>
+                <th scope="col">Bike</th>
+                <th scope="col">T-shirt</th>
+                <th scope="col">Contact</th>
+                <th scope="col">Emergency</th>
+                <th scope="col">Registered</th>
+                <th scope="col" class="th-actions">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="regBody"></tbody>
+          </table>
+        </div>
+
+        <div class="table-empty" id="tableEmpty" hidden>
+          <p>No riders match this view yet.</p>
+          <span>Share the registration link to get the pack rolling.</span>
+        </div>
+
+        <div class="table-foot">
+          <p id="pageInfo">—</p>
+          <div class="pager">
+            <button class="btn btn-outline btn-sm" id="prevPage" type="button">Previous</button>
+            <button class="btn btn-outline btn-sm" id="nextPage" type="button">Next</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- Settings ---------- -->
+    <section class="panel-view" id="view-settings" hidden>
+      <div class="admin-head">
+        <div>
+          <p class="admin-kicker">Content</p>
+          <h1>Event settings</h1>
+        </div>
+        <p class="admin-head-note">Everything below is an editable placeholder until the organisers confirm it. Changes go live on the public site immediately.</p>
+      </div>
+
+      <form class="settings-form" id="settingsForm">
+        <fieldset>
+          <legend>Event identity</legend>
+          <div class="settings-grid">
+            <div class="field"><label for="s-eventName">Event name</label><input id="s-eventName" name="eventName" type="text" /></div>
+            <div class="field"><label for="s-shortName">Short name (pass badge)</label><input id="s-shortName" name="shortName" type="text" /></div>
+            <div class="field field-wide"><label for="s-tagline">Tagline</label><input id="s-tagline" name="tagline" type="text" /></div>
+            <div class="field field-wide"><label for="s-intro">Intro paragraph</label><textarea id="s-intro" name="intro" rows="3"></textarea></div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Date, time &amp; venue</legend>
+          <div class="settings-grid">
+            <div class="field"><label for="s-dateLabel">Date label</label><input id="s-dateLabel" name="dateLabel" type="text" placeholder="e.g. Sunday, 12 April 2026" /></div>
+            <div class="field"><label for="s-startTime">Reporting / start time</label><input id="s-startTime" name="startTime" type="text" placeholder="e.g. 5:30 AM reporting, 6:30 AM flag-off" /></div>
+            <div class="field"><label for="s-venue">Venue</label><input id="s-venue" name="venue" type="text" placeholder="e.g. Whitefield, Bangalore" /></div>
+            <div class="field"><label for="s-venueDetail">Venue detail</label><input id="s-venueDetail" name="venueDetail" type="text" placeholder="e.g. Assembly at XYZ ground, gate 2" /></div>
+            <div class="field"><label for="s-meetingPoint">Meeting point</label><input id="s-meetingPoint" name="meetingPoint" type="text" /></div>
+            <div class="field"><label for="s-entryFeeLabel">Entry fee label</label><input id="s-entryFeeLabel" name="entryFeeLabel" type="text" placeholder="e.g. ₹499 per rider" /></div>
+            <div class="field"><label for="s-routeTitle">Route title</label><input id="s-routeTitle" name="routeTitle" type="text" placeholder="e.g. Whitefield – Nandi Hills loop" /></div>
+            <div class="field"><label for="s-routeDistance">Route distance</label><input id="s-routeDistance" name="routeDistance" type="text" placeholder="e.g. 148 km round trip" /></div>
+            <div class="field field-wide"><label for="s-routeSummary">Route summary</label><textarea id="s-routeSummary" name="routeSummary" rows="2"></textarea></div>
+            <div class="field"><label for="s-mapsQuery">Map search query</label><input id="s-mapsQuery" name="mapsQuery" type="text" placeholder="Whitefield, Bangalore" /></div>
+            <div class="field"><label for="s-mapsLink">Map link (optional)</label><input id="s-mapsLink" name="mapsLink" type="text" placeholder="https://maps.google.com/…" /></div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Organiser &amp; contact</legend>
+          <div class="settings-grid">
+            <div class="field"><label for="s-organizerName">Organiser name</label><input id="s-organizerName" name="organizerName" type="text" /></div>
+            <div class="field"><label for="s-organizerRole">Organiser subtitle</label><input id="s-organizerRole" name="organizerRole" type="text" /></div>
+            <div class="field"><label for="s-phone">Phone</label><input id="s-phone" name="phone" type="text" placeholder="+91 98…" /></div>
+            <div class="field"><label for="s-email">Email</label><input id="s-email" name="email" type="text" inputmode="email" placeholder="hello@example.com" /></div>
+            <div class="field"><label for="s-whatsappNumber">WhatsApp number (digits with country code)</label><input id="s-whatsappNumber" name="whatsappNumber" type="text" placeholder="9198XXXXXXXX" /></div>
+            <div class="field"><label for="s-whatsappMessage">WhatsApp prefill message</label><input id="s-whatsappMessage" name="whatsappMessage" type="text" /></div>
+            <div class="field"><label for="s-socialIg">Instagram URL</label><input id="s-socialIg" name="socials.instagram" type="text" placeholder="https://instagram.com/…" /></div>
+            <div class="field"><label for="s-socialFb">Facebook URL</label><input id="s-socialFb" name="socials.facebook" type="text" placeholder="https://facebook.com/…" /></div>
+            <div class="field"><label for="s-socialYt">YouTube URL</label><input id="s-socialYt" name="socials.youtube" type="text" placeholder="https://youtube.com/…" /></div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Registration</legend>
+          <div class="settings-grid">
+            <div class="field"><label for="s-minAge">Minimum rider age</label><input id="s-minAge" name="minAge" type="number" min="16" max="30" /></div>
+            <div class="field"><label for="s-registrationNote">Registration note</label><input id="s-registrationNote" name="registrationNote" type="text" /></div>
+            <div class="field field-wide">
+              <label class="switch">
+                <input id="s-registrationOpen" name="registrationOpen" type="checkbox" />
+                <span class="switch-track" aria-hidden="true"><i></i></span>
+                <span>Registration open</span>
+              </label>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Schedule</legend>
+          <div class="schedule-editor" id="scheduleEditor"></div>
+          <button class="btn btn-outline btn-sm" id="addScheduleRow" type="button"><svg><use href="#i-plus"/></svg> Add schedule row</button>
+        </fieldset>
+
+        <div class="settings-actions">
+          <button class="btn btn-primary" id="saveSettings" type="submit">Save changes</button>
+          <span class="settings-status" id="settingsStatus"></span>
+        </div>
+      </form>
+    </section>
+  </main>
+</div>
+
+<div class="modal" id="deleteModal" hidden>
+  <div class="modal-backdrop" data-close-del></div>
+  <div class="modal-card confirm-del">
+    <h3>Remove this registration?</h3>
+    <p id="delName">—</p>
+    <p class="del-note">The rider's entry, QR pass and data will be permanently deleted.</p>
+    <div class="confirm-actions">
+      <button class="btn btn-primary" id="confirmDelete" type="button">Yes, delete</button>
+      <button class="btn btn-outline" type="button" data-close-del>Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<script src="/js/admin.js" defer></script>
+</body>
+</html>

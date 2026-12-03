@@ -1,0 +1,10 @@
+node_modules/
+data/
+.env
+*.log
+.DS_Store
+
+.qoder/
+node_modules/
+.env
+.env.*
